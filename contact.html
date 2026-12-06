@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Me</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fdfcf8 0%, #f1f5f0 100%);
+      color: #3d4842;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: transparent;
+      color: #4f705c;
+      text-align: center;
+      padding: 40px 20px 25px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 0;
+      color: #7c7391;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    nav {
+      background-color: #6b8e78;
+      padding: 14px;
+      text-align: center;
+      border-top: 2px solid #dcd3ed;
+      border-bottom: 2px solid #dcd3ed;
+    }
+
+    nav a {
+      color: #fdfcf8;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      background-color: #efeaf8;
+      color: #4f705c;
+    }
+
+    .container {
+      background-color: #ffffff;
+      width: 70%;
+      max-width: 580px;
+      margin: 35px auto;
+      padding: 35px;
+      border-radius: 16px;
+      border-top: 5px solid #b8a6d9;
+      box-shadow: 0 10px 25px rgba(107, 142, 120, 0.12);
+    }
+
+    h2 {
+      color: #4f705c;
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7c7391;
+      margin-bottom: 25px;
+      font-size: 14.5px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      color: #4f705c;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 6px;
+      margin-bottom: 18px;
+      background-color: #fbfaf7;
+      border: 1.5px solid #d5ded8;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+      color: #3d4842;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #b8a6d9;
+      box-shadow: 0 0 0 3px rgba(184, 166, 217, 0.25);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #6b8e78 0%, #4f705c 100%);
+      color: #ffffff;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 112, 92, 0.3);
+    }
+
+    .reset {
+      background: #efeaf8;
+      color: #6b5e82;
+    }
+
+    .reset:hover {
+      background: #e2d9f3;
+      color: #4d4261;
+      box-shadow: none;
+    }
+
+    footer {
+      color: #7c8a82;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 85%;
+        padding: 24px;
+      }
+      nav a {
+        margin: 0 6px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Contact Me</h1>
+    <p>Feel Free to Contact Me!</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="detail.html">About Me</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h2>Contact Form</h2>
+    <p class="subtitle">Please fill in the form below to contact me.</p>
+    
+    <form id="contactForm" onsubmit="sendMessage(event)">
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+
+      <label for="subject">Subject:</label>
+      <select id="subject" name="subject" required>
+        <option value="">-- Select Subject --</option>
+        <option value="General Enquiry">General Enquiry</option>
+        <option value="Feedback">Feedback</option>
+        <option value="Question">Question</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+      <div class="buttons">
+        <button type="submit">Submit</button>
+        <button type="reset" class="reset">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 My Personal Website</p>
+  </footer>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById("fullname").value;
+      const subject = document.getElementById("subject").value;
+      
+      alert(`Thank you, ${name}! Your message regarding "${subject}" has been submitted.`);
+      document.getElementById("contactForm").reset();
+    }
+  </script>
+</body>
+</html>
